@@ -6,6 +6,12 @@
   "publisher": "ZerHI-TI",
   "license": "MIT",
   "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ZerHI-TI/code-stats-tracker.git"
+  },
+  "homepage": "https://github.com/ZerHI-TI/code-stats-tracker",
+  "bugs": "https://github.com/ZerHI-TI/code-stats-tracker/issues",
   "engines": {
     "vscode": "^1.100.0"
   },
