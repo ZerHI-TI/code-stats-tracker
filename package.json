@@ -1,0 +1,99 @@
+{
+  "name": "code-stats-tracker",
+  "displayName": "Code Stats Tracker",
+  "description": "Track your coding time by language, project and activity. Dashboard, summaries, goals and streaks — all stored locally.",
+  "version": "0.5.0",
+  "publisher": "ZerHI-TI",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "statistics",
+    "time tracking",
+    "wakatime",
+    "productivity",
+    "analytics"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeStats.openDashboard",
+        "title": "Code Stats: Open Dashboard"
+      },
+      {
+        "command": "codeStats.exportData",
+        "title": "Code Stats: Export Data (CSV/JSON)"
+      },
+      {
+        "command": "codeStats.setDailyGoal",
+        "title": "Code Stats: Set Daily Goal"
+      },
+      {
+        "command": "codeStats.showWeeklySummary",
+        "title": "Code Stats: Show Weekly Summary"
+      },
+      {
+        "command": "codeStats.cleanupUnknown",
+        "title": "Code Stats: Remove Noise Entries (unknown/plaintext/ignore)"
+      },
+      {
+        "command": "codeStats.resetAll",
+        "title": "Code Stats: Reset All Data"
+      },
+      {
+        "command": "codeStats.menu",
+        "title": "Code Stats: Menu"
+      }
+    ],
+    "configuration": {
+      "title": "Code Stats Tracker",
+      "properties": {
+        "codeStats.idleTimeoutMinutes": {
+          "type": "number",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 60,
+          "description": "Minutes of inactivity after which time is no longer counted."
+        },
+        "codeStats.dailyGoalHours": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "description": "Daily coding goal in hours. 0 disables the goal."
+        },
+        "codeStats.statusBarFormat": {
+          "type": "string",
+          "default": "{today} today",
+          "description": "Status bar text. Placeholders: {today}, {week}, {lang}."
+        },
+        "codeStats.language": {
+          "type": "string",
+          "enum": ["auto", "en", "ru"],
+          "enumDescriptions": [
+            "Follow the VS Code display language",
+            "English",
+            "Русский"
+          ],
+          "default": "auto",
+          "description": "UI language of Code Stats."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^3.9.2"
+  }
+}
